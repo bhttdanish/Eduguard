@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mark Attendance – EduGuard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="bar">
+    <a href="{{ url_for('student_dashboard') }}">← Back</a>
+  </div>
+  <div class="card">
+    <h3>Manual QR Entry</h3>
+    <p>If camera scan fails, paste the code below:</p>
+    <form method="post">
+      <input type="text" name="qr_text" placeholder="Paste QR contents here" required>
+      <button type="submit">Mark Attendance</button>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Dashboard - EduGuard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="bar">
+    👋 Hello, {{ session['username'] }} (Student)
+    <a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<div class="container">
+    <h2>Subjects Available</h2>
+
+    <a class="btn" href="{{ url_for('mark_attendance',subject_id=1) }}">
+        📷 Mark via QR / Manual
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>Subject</th>
+            <th>Status Today</th>
+            <th>Action</th>
+        </tr>
+
+        {% for sub in subjects %}
+        <tr>
+            <td>{{ sub.subject_name }}</td>
+
+            <!-- ✅ STATUS -->
+            <td>
+                {% if sub.id in done_ids %}
+                    ✅ Present
+                {% else %}
+                    ❌ Not marked
+                {% endif %}
+            </td>
+
+            <!-- ✅ ACTION -->
+            <td>
+                {% if sub.id not in done_ids %}
+                    <a class="btn small"
+                       href="{{ url_for('mark_attendance', subject_id=sub.id) }}">
+                        ✅ Mark Attendance
+                    </a>
+                {% else %}
+                    ✅ Done
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

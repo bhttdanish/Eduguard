@@ -1,0 +1,27 @@
+<table border="1">
+    <tr>
+        <th>Subject</th>
+        <th>QR Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for sub in subjects %}
+    <tr>
+        <td>{{ sub[1] }}</td>
+
+        <td>
+            ❌ Not yet
+        </td>
+
+        <td>
+            <a href="{{ url_for('generate_teacher_qr', subject=sub[1]) }}">
+                Generate QR
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% if qr_subject %}
+    <h3>✅ Generated QR for {{ qr_subject }}</h3>
+    <img src="/static/qr_codes/{{ qr_subject }}.png" width="200">
+{%endif%}
